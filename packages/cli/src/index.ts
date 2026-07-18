@@ -9,6 +9,9 @@ import {
   Gateway,
   type HarnessManifest,
 } from '@lapland/rein-core';
+import { MemoryStore } from '@lapland/rein-memory';
+import { LocalSandbox } from '@lapland/rein-sandbox';
+import { Store, createServer } from '@lapland/rein-server';
 
 const STORE_PATH = '.rein/store.json';
 
@@ -119,6 +122,55 @@ function gatewayDemo(): void {
   print(`  health: ${JSON.stringify(gw.snapshot())}`);
 }
 
+function memoryCmd(sub: string, rest: string[]): void {
+  mkdirSync('.rein', { recursive: true });
+  const mem = new MemoryStore({ path: '.rein/memory.db' });
+  if (sub === 'add') {
+    const text = rest.join(' ').trim();
+    if (!text) throw new Error('usage: rein memory add <text>');
+    print(`remembered #${mem.remember(text).id}`);
+  } else if (sub === 'search') {
+    const hits = mem.search(rest.join(' '), 5);
+    if (!hits.length) print('(nothing stored yet)');
+    for (const h of hits) print(`${h.score.toFixed(3)}  ${h.text}`);
+  } else {
+    throw new Error('usage: rein memory add|search <text>');
+  }
+  mem.close();
+}
+
+async function sandboxCmd(args: string[]): Promise<void> {
+  const { values, positionals } = parseArgs({
+    args,
+    options: { lang: { type: 'string' } },
+    allowPositionals: true,
+  });
+  if (positionals[0] !== 'run' || !positionals[1]) {
+    throw new Error('usage: rein sandbox run <file> [--lang node|python|shell]');
+  }
+  const code = readFileSync(positionals[1], 'utf8');
+  const lang = (values.lang as 'node' | 'python' | 'shell' | undefined) ?? 'node';
+  const res = await new LocalSandbox().run(code, { language: lang });
+  if (res.stdout) process.stdout.write(res.stdout);
+  if (res.stderr) process.stderr.write(res.stderr);
+  print(`[exit ${res.exitCode}${res.timedOut ? ', timed out' : ''}]`);
+}
+
+function serveCmd(args: string[]): void {
+  const { values } = parseArgs({ args, options: { port: { type: 'string' } }, allowPositionals: true });
+  mkdirSync('.rein', { recursive: true });
+  const store = new Store('.rein/server.db');
+  const admin = store.createUser('admin', 'admin');
+  store.createWorkspace(admin.id, 'main');
+  const { server } = createServer({ store });
+  const port = Number(values.port ?? 8787);
+  server.listen(port, () => {
+    print(`rein panel:  http://127.0.0.1:${port}`);
+    print(`api token:   ${admin.token}`);
+    print(`workspace:   1`);
+  });
+}
+
 function help(): void {
   print(`rein — open-source harness runtime
 
@@ -130,6 +182,10 @@ Usage:
   rein manifest rollback <v>                           move active pointer back
   rein loop demo                                       show the failure-re-injection loop
   rein gateway demo                                    show weighted routing + failover
+  rein memory add <text>                               store a memory (sqlite + vectors)
+  rein memory search <query>                           semantic-ish search over memories
+  rein sandbox run <file> [--lang ...]                 run code in the local sandbox
+  rein serve [--port 8787]                             start the multi-user server + web panel
 `);
 }
 
@@ -144,6 +200,15 @@ function main(argv: string[]): void {
       break;
     case 'gateway':
       gatewayDemo();
+      break;
+    case 'memory':
+      memoryCmd(sub ?? '', rest);
+      break;
+    case 'sandbox':
+      void sandboxCmd(argv.slice(1));
+      break;
+    case 'serve':
+      serveCmd(argv.slice(1));
       break;
     case undefined:
     case 'help':

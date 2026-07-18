@@ -1,0 +1,15 @@
+{
+  "name": "@lapland/rein-memory",
+  "version": "0.1.0",
+  "description": "SQLite-backed memory with vector search for the Rein runtime. Zero external deps (node:sqlite).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "files": ["src", "README.md"]
+}

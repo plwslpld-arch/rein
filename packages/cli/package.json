@@ -11,7 +11,10 @@
     "node": ">=23.6.0"
   },
   "dependencies": {
-    "@lapland/rein-core": "0.1.0"
+    "@lapland/rein-core": "0.1.0",
+    "@lapland/rein-memory": "0.1.0",
+    "@lapland/rein-sandbox": "0.1.0",
+    "@lapland/rein-server": "0.1.0"
   },
   "files": [
     "src",

@@ -1,0 +1,17 @@
+{
+  "name": "@lapland/rein-server",
+  "version": "0.1.0",
+  "description": "Multi-user HTTP server for Rein: token auth, RBAC, per-workspace manifest persistence, and the web panel. Zero external deps.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@lapland/rein-core": "0.1.0"
+  },
+  "files": ["src", "README.md"]
+}

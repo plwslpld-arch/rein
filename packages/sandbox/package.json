@@ -1,0 +1,15 @@
+{
+  "name": "@lapland/rein-sandbox",
+  "version": "0.1.0",
+  "description": "Run untrusted code for the Rein runtime: a local subprocess runner and a hardened Docker runner. Zero external deps.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "files": ["src", "README.md"]
+}

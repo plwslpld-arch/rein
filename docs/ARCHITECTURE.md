@@ -1,19 +1,24 @@
 # Architecture
 
-Rein's open-source edition is deliberately small: one dependency-free core
-package and a thin CLI. Everything model- or network-facing is *injected*, so
-the core stays deterministic and testable.
+Rein is a small monorepo of **zero-dependency** packages. Everything model- or
+network-facing is *injected* (the model runner, the provider call, the channel
+transport, the clock), so every package stays deterministic and unit-testable.
 
 ```
 packages/
-  core/          @lapland/rein-core   — zero runtime deps
-    manifest.ts    versioned, content-addressed harness manifests
-    diff.ts        deterministic structural diff between versions
-    evaluate.ts    pluggable eval gate (pass-rate → promote)
-    loop.ts        autonomous loop with failure re-injection
-    gateway.ts     provider pool: round-robin / weighted / failover + health
-  cli/           @lapland/rein        — `rein` command over the core
+  core/       @lapland/rein-core      manifests · diff · eval gate · loop · gateway
+  memory/     @lapland/rein-memory    SQLite (node:sqlite) + vector search
+  sandbox/    @lapland/rein-sandbox   local subprocess runner + hardened Docker runner
+  server/     @lapland/rein-server    multi-user HTTP API · token auth · RBAC · persistence
+  web/        @lapland/rein-web       static web panel (served by the server)
+  channels/   @lapland/rein-channels  webhook · Telegram · Feishu (plain HTTP, BYO-key)
+  agent/      @lapland/rein-agent     Claude runner over the Anthropic Messages API (BYO-key)
+  cli/        @lapland/rein           the `rein` command over all of it
 ```
+
+The **core** is the heart; the other packages either persist it (`server`,
+`memory`), execute for it (`sandbox`), talk to it (`channels`, `web`), or feed
+a real model into its loop (`agent`).
 
 ## The three mechanisms
 

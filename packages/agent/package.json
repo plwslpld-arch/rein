@@ -1,0 +1,18 @@
+{
+  "name": "@lapland/rein-agent",
+  "version": "0.1.0",
+  "description": "Drive the Rein loop with a real model: a Claude runner over the Anthropic Messages API (no SDK). BYO ANTHROPIC_API_KEY.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@lapland/rein-core": "0.1.0"
+  },
+  "files": ["src", "README.md"]
+}

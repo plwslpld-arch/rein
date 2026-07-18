@@ -1,0 +1,9 @@
+{
+  "name": "@lapland/rein-web",
+  "version": "0.1.0",
+  "description": "Static web panel for the Rein server (served by @lapland/rein-server).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "files": ["public"]
+}

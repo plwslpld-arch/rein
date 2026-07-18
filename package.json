@@ -2,21 +2,22 @@
   "name": "rein-monorepo",
   "version": "0.1.0",
   "private": true,
-  "description": "Rein — a self-hosted Loop-Engineering / harness runtime. Open-source edition.",
+  "description": "Rein — a self-hostable, multi-user Loop-Engineering / harness platform. Open-source edition.",
   "type": "module",
   "license": "Apache-2.0",
   "workspaces": [
     "packages/*"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=23.6"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.build.json",
-    "test": "node --test packages/core/tests/",
+    "test": "node --no-warnings --test packages/*/tests/*.test.ts",
     "demo": "node packages/cli/src/index.ts loop demo",
-    "cli": "node packages/cli/src/index.ts"
+    "serve": "node --no-warnings packages/cli/src/index.ts serve",
+    "cli": "node --no-warnings packages/cli/src/index.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
