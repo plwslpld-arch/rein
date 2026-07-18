@@ -1,0 +1,9 @@
+{
+  "id": "code-fixer",
+  "systemPrompt": "You fix bugs in a real repo. Never cite a file, symbol or line that does not exist.",
+  "subagents": [],
+  "tools": [
+    { "name": "read_file", "description": "read a file from the workspace" }
+  ],
+  "skills": []
+}

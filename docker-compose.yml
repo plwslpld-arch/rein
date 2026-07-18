@@ -1,0 +1,5 @@
+services:
+  rein:
+    build: .
+    # override with your own command, e.g. `manifest list`
+    command: ["loop", "demo"]

@@ -1,0 +1,19 @@
+{
+  "name": "@lapland/rein-core",
+  "version": "0.1.0",
+  "description": "Dependency-free harness runtime: versioned manifests, autonomous loop, provider gateway.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ]
+}

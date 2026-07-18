@@ -1,0 +1,12 @@
+{
+  "id": "code-fixer",
+  "systemPrompt": "You fix bugs in a real repo. Never cite a file, symbol or line that does not exist. Prefer the smallest diff.",
+  "subagents": [
+    { "name": "reviewer", "systemPrompt": "Reject any patch that adds an unused import.", "tools": ["read_file"] }
+  ],
+  "tools": [
+    { "name": "read_file", "description": "read a file from the workspace" },
+    { "name": "run_tests", "description": "run the test suite and return failures" }
+  ],
+  "skills": []
+}

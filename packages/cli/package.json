@@ -1,0 +1,20 @@
+{
+  "name": "@lapland/rein",
+  "version": "0.1.0",
+  "description": "Rein CLI — drive a harness manifest, loop and gateway from your terminal.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "rein": "./src/index.ts"
+  },
+  "engines": {
+    "node": ">=23.6.0"
+  },
+  "dependencies": {
+    "@lapland/rein-core": "0.1.0"
+  },
+  "files": [
+    "src",
+    "dist"
+  ]
+}
