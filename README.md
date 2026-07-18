@@ -57,10 +57,12 @@ more:
 
 ## The core mechanisms
 
-### 1 · Versioned harness manifests
+### 1 · Version your agent's whole config (harness manifests)
 
-An **append-only** history of content-addressed snapshots with an `active`
-pointer. Rollback is a pointer move — history is never destroyed.
+A manifest is an agent's **entire** configuration — system prompt, sub-agents,
+tools, skills. Every change is frozen as an immutable snapshot (nothing is
+edited in place); an `active` pointer marks the live one. Rollback just moves
+the pointer — old snapshots never disappear.
 
 ```ts
 import { ManifestStore, diffManifests, summarizeDiff } from '@lapland/rein-core';

@@ -6,10 +6,11 @@
 
 # Rein
 
-**把模型勒在一条短缰绳上。** Rein 是一个可自托管、多用户的 **Loop-Engineering /
-harness 平台**:可版本化的 harness manifest（diff / 评测 / 上线 / 回滚）、会把
-自己失败重注入的自治任务循环、硬化代码沙箱、向量记忆、IM 渠道、以及一个 web 面板。
-核心零依赖,在 Node 上直接跑 TypeScript。
+**给 AI agent 装一条「短缰绳」。** Rein 是一个能自己部署、多人一起用的平台,帮你把
+一个 AI agent 真正「管起来」:它的整套配置能存版本、比改动、测过了才上线、随时回退;
+任务做错了会自动把错误反馈喂回去重做;还带一个跑代码的安全沙箱、一份记忆、聊天渠道
+接入(Telegram / 飞书)、和一个网页后台。核心不依赖任何第三方库,在 Node 上直接跑
+TypeScript,不用打包。
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A523.6-brightgreen.svg)](https://nodejs.org)
@@ -51,9 +52,11 @@ harness 平台**:可版本化的 harness manifest（diff / 评测 / 上线 / 回
 
 ## 三大核心机制
 
-### 1 · 版本化 harness manifest
+### 1 · 把 agent 配置当代码来管(harness manifest)
 
-内容寻址快照的**只追加**历史 + 一个 `active` 指针。回滚只是移指针——历史不销毁。
+一份 manifest 就是一个 agent 的**整套配置**(系统提示词、子 agent、工具、技能)。每
+改一版就存成一个**改不了的快照**,只增不改;当前用哪一版,用一个 `active` 指针指着。
+回滚就是把指针挪回去——旧快照永远还在,随时能再滚回来。
 
 ```ts
 import { ManifestStore, diffManifests, summarizeDiff } from '@lapland/rein-core';
@@ -65,10 +68,11 @@ store.promote(2);                                 // v2 成为 active
 store.rollback(1);                                // 指针回退;历史不销毁
 ```
 
-### 2 · 带失败重注入的自治循环
+### 2 · 会自我纠错的任务循环(失败重注入)
 
-尝试 → 评审 → *把失败折叠进下一次尝试* → 重复。用 `agentStep` 塞入真实模型;
-评审反馈累积在 `ctx.feedback` 里。
+做一次 → 让评审看一眼 → *把这次的错误反馈塞进下一次* → 再做,直到过关。用
+`agentStep` 就能塞进真实模型;每次失败的反馈都攒在 `ctx.feedback` 里,所以它是从
+自己的错误里学,而不是傻傻地重试。
 
 ```ts
 import { runLoop } from '@lapland/rein-core';
@@ -81,9 +85,10 @@ const res = await runLoop({
 });
 ```
 
-### 3 · Provider 网关
+### 3 · 多个供应商之间自动切换(网关)
 
-轮询 / 加权 / failover + 健康冷却——全程确定性,可复现。
+在几个模型供应商之间挑一个来用(轮流 / 按权重 / 主备);某个挂了自动切到下一个,过
+一会儿再探活、恢复。全程不带随机,结果可复现。
 
 ```ts
 import { Gateway } from '@lapland/rein-core';
